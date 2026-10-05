@@ -1,0 +1,12 @@
+schema: "classroom50/repo-config/v1"
+classroom: "poogt03"
+assignment: "lab2"
+owner:
+  username: "bq24002-sketch"
+  id: 263787742
+  accepted_at: "2026-10-05T03:43:48Z"
+source:
+  owner: "UESORG"
+  owner_id: 230238791
+  repo: "Laboratorio_POO_GT03"
+  branch: "main"
