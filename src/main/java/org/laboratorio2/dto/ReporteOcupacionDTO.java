@@ -1,4 +1,4 @@
-package org.laboratorio4.dto;
+package org.laboratorio2.dto;
 
 public class ReporteOcupacionDTO {
 

@@ -1,4 +1,4 @@
-package org.laboratorio4.service;
+package org.laboratorio2.service;
 
 import java.util.List;
 

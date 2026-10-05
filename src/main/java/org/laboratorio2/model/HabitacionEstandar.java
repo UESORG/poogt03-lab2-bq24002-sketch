@@ -1,4 +1,4 @@
-package org.laboratorio4.model;
+package org.laboratorio2.model;
 
 public class HabitacionEstandar extends Habitacion {
 

@@ -1,4 +1,4 @@
-package org.laboratorio4.config;
+package org.laboratorio2.config;
 
 public class PoliticaHotel {
 

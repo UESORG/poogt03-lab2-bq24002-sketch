@@ -1,6 +1,6 @@
-package org.laboratorio4.model;
+package org.laboratorio2.model;
 
-import org.laboratorio4.config.PoliticaHotel;
+import org.laboratorio2.config.PoliticaHotel;
 
 public class SuiteLujo extends Habitacion {
 

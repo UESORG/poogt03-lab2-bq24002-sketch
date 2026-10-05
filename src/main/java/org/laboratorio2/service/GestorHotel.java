@@ -1,10 +1,10 @@
 package org.laboratorio2.service;
 
 import com.google.gson.*;
-import org.laboratorio4.dto.ReporteOcupacionDTO;
-import org.laboratorio4.model.Habitacion;
-import org.laboratorio4.model.HabitacionEstandar;
-import org.laboratorio4.model.SuiteLujo;
+import org.laboratorio2.dto.ReporteOcupacionDTO;
+import org.laboratorio2.model.Habitacion;
+import org.laboratorio2.model.HabitacionEstandar;
+import org.laboratorio2.model.SuiteLujo;
 
 import java.io.FileReader;
 import java.io.FileWriter;
