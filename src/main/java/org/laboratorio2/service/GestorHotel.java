@@ -1,4 +1,4 @@
-package org.laboratorio4.service;
+package org.laboratorio2.service;
 
 import com.google.gson.*;
 import org.laboratorio4.dto.ReporteOcupacionDTO;
@@ -62,11 +62,109 @@ public class GestorHotel implements RepositorioGenerico<Habitacion> {
         );
     }
 
-    
     private static class HabitacionAdapter
-            implements JsonSerializer<Habitacion>,
-            JsonDeserializer<Habitacion> {
+        implements JsonSerializer<Habitacion>, JsonDeserializer<Habitacion> {
 
-        // ...
+    @Override
+    public JsonElement serialize(
+            Habitacion habitacion,
+            Type typeOfSrc,
+            JsonSerializationContext context) {
+
+        JsonObject jsonObject = new JsonObject();
+
+        jsonObject.addProperty("numero", habitacion.getNumero());
+        jsonObject.addProperty("precioBase", habitacion.getPrecioBase());
+        jsonObject.addProperty("ocupada", habitacion.isOcupada());
+
+        if (habitacion instanceof HabitacionEstandar) {
+
+            HabitacionEstandar estandar =
+                    (HabitacionEstandar) habitacion;
+
+            jsonObject.addProperty("tipo", "ESTANDAR");
+            jsonObject.addProperty(
+                    "incluyeDesayuno",
+                    estandar.isIncluyeDesayuno()
+            );
+
+        } else if (habitacion instanceof SuiteLujo) {
+
+            SuiteLujo suite =
+                    (SuiteLujo) habitacion;
+
+            jsonObject.addProperty("tipo", "SUITE_LUJO");
+            jsonObject.addProperty(
+                    "tieneJacuzzi",
+                    suite.isTieneJacuzzi()
+            );
+        }
+
+        return jsonObject;
     }
+
+    @Override
+    public Habitacion deserialize(
+            JsonElement json,
+            Type typeOfT,
+            JsonDeserializationContext context)
+            throws JsonParseException {
+
+        JsonObject jsonObject = json.getAsJsonObject();
+
+        String tipo = jsonObject
+                .get("tipo")
+                .getAsString();
+
+        int numero = jsonObject
+                .get("numero")
+                .getAsInt();
+
+        double precioBase = jsonObject
+                .get("precioBase")
+                .getAsDouble();
+
+        boolean ocupada = jsonObject
+                .get("ocupada")
+                .getAsBoolean();
+
+        Habitacion habitacion;
+
+        if (tipo.equals("ESTANDAR")) {
+
+            boolean incluyeDesayuno = jsonObject
+                    .get("incluyeDesayuno")
+                    .getAsBoolean();
+
+            habitacion = new HabitacionEstandar(
+                    numero,
+                    precioBase,
+                    incluyeDesayuno
+            );
+
+        } else if (tipo.equals("SUITE_LUJO")) {
+
+            boolean tieneJacuzzi = jsonObject
+                    .get("tieneJacuzzi")
+                    .getAsBoolean();
+
+            habitacion = new SuiteLujo(
+                    numero,
+                    precioBase,
+                    tieneJacuzzi
+            );
+
+        } else {
+
+            throw new JsonParseException(
+                    "Tipo de habitación desconocido: " + tipo
+            );
+        }
+
+        habitacion.setOcupada(ocupada);
+
+        return habitacion;
+    }
+  }
+    
 }
