@@ -1,35 +1,97 @@
-package org.laboratorio4.config;
+package org.laboratorio4.controller;
 
-public class PoliticaHotel {
+import org.laboratorio4.dto.ReporteOcupacionDTO;
+import org.laboratorio4.model.Habitacion;
+import org.laboratorio4.model.HabitacionEstandar;
+import org.laboratorio4.model.SuiteLujo;
+import org.laboratorio4.service.GestorHotel;
 
-    private static PoliticaHotel instance;
+public class Main {
 
-    private double descuentoTemporadaBaja = 0.15;
-    private double cargoServicio = 20.0;
+    public static void main(String[] args) {
 
-    private PoliticaHotel() {
-    }
+        GestorHotel gestorHotel = new GestorHotel();
 
-    public static synchronized PoliticaHotel getInstance() {
-        if (instance == null) {
-            instance = new PoliticaHotel();
-        }
-        return instance;
-    }
+        // 2 Habitaciones Estándar
+        Habitacion estandar1 =
+                new HabitacionEstandar(
+                        101,
+                        50.0,
+                        true
+                );
 
-    public double getDescuentoTemporadaBaja() {
-        return descuentoTemporadaBaja;
-    }
+        Habitacion estandar2 =
+                new HabitacionEstandar(
+                        102,
+                        50.0,
+                        false
+                );
 
-    public void setDescuentoTemporadaBaja(double descuentoTemporadaBaja) {
-        this.descuentoTemporadaBaja = descuentoTemporadaBaja;
-    }
+        // 2 Suites de Lujo
+        Habitacion suite1 =
+                new SuiteLujo(
+                        201,
+                        150.0,
+                        true
+                );
 
-    public double getCargoServicio() {
-        return cargoServicio;
-    }
+        Habitacion suite2 =
+                new SuiteLujo(
+                        202,
+                        150.0,
+                        false
+                );
 
-    public void setCargoServicio(double cargoServicio) {
-        this.cargoServicio = cargoServicio;
+        // Agregar habitaciones
+        gestorHotel.agregar(estandar1);
+        gestorHotel.agregar(estandar2);
+        gestorHotel.agregar(suite1);
+        gestorHotel.agregar(suite2);
+
+        // Marcar 2 habitaciones como ocupadas
+        estandar1.setOcupada(true);
+        suite1.setOcupada(true);
+
+        // Guardar en JSON
+        gestorHotel.guardarEnJSON("hotel.json");
+
+        System.out.println("Hotel guardado correctamente.");
+
+        // Limpiar el estado
+        gestorHotel.obtenerTodos().clear();
+
+        System.out.println(
+                "Habitaciones después de limpiar: "
+                        + gestorHotel.obtenerTodos().size()
+        );
+
+        // Cargar nuevamente
+        gestorHotel.cargarDesdeJSON("hotel.json");
+
+        System.out.println(
+                "Hotel cargado correctamente."
+        );
+
+        // Generar reporte
+        ReporteOcupacionDTO reporte =
+                gestorHotel.generarReporte();
+
+        // Mostrar reporte
+        System.out.println();
+        System.out.println("===== REPORTE DE OCUPACIÓN =====");
+        System.out.println(
+                "Habitaciones totales: "
+                        + reporte.getHabitacionesTotales()
+        );
+
+        System.out.println(
+                "Habitaciones ocupadas: "
+                        + reporte.getHabitacionesOcupadas()
+        );
+
+        System.out.println(
+                "Ingreso diario proyectado: $"
+                        + reporte.getIngresoDiarioProyectado()
+        );
     }
 }
