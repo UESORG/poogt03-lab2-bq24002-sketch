@@ -27,15 +27,51 @@ public class GestorHotel implements RepositorioGenerico<Habitacion> {
         return habitaciones;
     }
 
-    @Override
-    public void guardarEnJSON(String ruta) {
-        // ...
-    }
+@Override
+public void guardarEnJSON(String ruta) {
+    Gson gson = new GsonBuilder()
+            .registerTypeHierarchyAdapter(
+                    Habitacion.class,
+                    new HabitacionAdapter()
+            )
+            .setPrettyPrinting()
+            .create();
 
-    @Override
-    public void cargarDesdeJSON(String ruta) {
-        // ...
+    try (FileWriter writer = new FileWriter(ruta)) {
+        gson.toJson(habitaciones, writer);
+        System.out.println("Hotel guardado correctamente.");
+    } catch (IOException e) {
+        e.printStackTrace();
     }
+}
+
+@Override
+public void cargarDesdeJSON(String ruta) {
+    Gson gson = new GsonBuilder()
+            .registerTypeHierarchyAdapter(
+                    Habitacion.class,
+                    new HabitacionAdapter()
+            )
+            .create();
+
+    try (FileReader reader = new FileReader(ruta)) {
+
+        Type tipoLista =
+                new com.google.gson.reflect.TypeToken<List<Habitacion>>() {}.getType();
+
+        List<Habitacion> habitacionesCargadas =
+                gson.fromJson(reader, tipoLista);
+
+        habitaciones.clear();
+
+        if (habitacionesCargadas != null) {
+            habitaciones.addAll(habitacionesCargadas);
+        }
+
+    } catch (IOException e) {
+        e.printStackTrace();
+    }
+}
 
     
     public ReporteOcupacionDTO generarReporte() {

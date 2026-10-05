@@ -1,0 +1,30 @@
+[
+  {
+    "numero": 101,
+    "precioBase": 50.0,
+    "ocupada": true,
+    "tipo": "ESTANDAR",
+    "incluyeDesayuno": true
+  },
+  {
+    "numero": 102,
+    "precioBase": 50.0,
+    "ocupada": false,
+    "tipo": "ESTANDAR",
+    "incluyeDesayuno": false
+  },
+  {
+    "numero": 201,
+    "precioBase": 150.0,
+    "ocupada": true,
+    "tipo": "SUITE_LUJO",
+    "tieneJacuzzi": true
+  },
+  {
+    "numero": 202,
+    "precioBase": 150.0,
+    "ocupada": false,
+    "tipo": "SUITE_LUJO",
+    "tieneJacuzzi": false
+  }
+]
